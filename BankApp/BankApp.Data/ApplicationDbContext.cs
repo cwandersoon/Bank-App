@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using BankApp.Data.Entities;
-using Microsoft.EntityFrameworkCore;
+﻿using BankApp.Data.Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace BankApp.Data;
 
@@ -27,7 +25,7 @@ public partial class ApplicationDbContext : IdentityDbContext
 
     public virtual DbSet<Transaction> Transactions { get; set; }
 
-    public virtual DbSet<User> Users { get; set; }
+    public virtual DbSet<User> BankUsers { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

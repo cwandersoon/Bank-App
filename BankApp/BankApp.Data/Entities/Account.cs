@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace BankApp.Data.Entities;
+﻿namespace BankApp.Data.Entities;
 
 public partial class Account
 {

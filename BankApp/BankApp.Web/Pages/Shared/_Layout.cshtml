@@ -1,6 +1,6 @@
 ﻿@using BankApp.Data
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -22,11 +22,11 @@
                         <i class="fas fa-user fa-fw"></i> @User.Identity.Name
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">Mitt konto</a></li>
+                        <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">My account</a></li>
                         <li><hr class="dropdown-divider" /></li>
                         <li>
                             <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Index", new { area = "" })" method="post">
-                                <button type="submit" class="dropdown-item">Logga ut</button>
+                                <button type="submit" class="dropdown-item">Log out</button>
                             </form>
                         </li>
                     </ul>
@@ -35,7 +35,7 @@
             else
             {
                 <li class="nav-item">
-                    <a class="nav-link" asp-area="Identity" asp-page="/Account/Login"><i class="fas fa-right-to-bracket me-1"></i>Logga in</a>
+                    <a class="nav-link" asp-area="Identity" asp-page="/Account/Login"><i class="fas fa-right-to-bracket me-1"></i>Log in</a>
                 </li>
             }
         </ul>
@@ -46,18 +46,18 @@
             <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
                 <div class="sb-sidenav-menu">
                     <div class="nav">
-                        <div class="sb-sidenav-menu-heading">Översikt</div>
+                        <div class="sb-sidenav-menu-heading">Overview</div>
                         <a class="nav-link" asp-page="/Index">
                             <div class="sb-nav-link-icon"><i class="fas fa-chart-pie"></i></div>
-                            Startsida
+                            Home
                         </a>
 
                         @if (User.IsInRole(Roles.Cashier) || User.IsInRole(Roles.Admin))
                         {
-                            <div class="sb-sidenav-menu-heading">Kunder</div>
+                            <div class="sb-sidenav-menu-heading">Customers</div>
                             <a class="nav-link" asp-page="/Customers/Index">
                                 <div class="sb-nav-link-icon"><i class="fas fa-magnifying-glass"></i></div>
-                                Sök kund
+                                Search Customers
                             </a>
                         }
 
@@ -66,14 +66,14 @@
                             <div class="sb-sidenav-menu-heading">Administration</div>
                             <a class="nav-link" asp-page="/Admin/Users/Index">
                                 <div class="sb-nav-link-icon"><i class="fas fa-users-gear"></i></div>
-                                Användare
+                                Users
                             </a>
                         }
                     </div>
                 </div>
                 <div class="sb-sidenav-footer">
-                    <div class="small">Inloggad som:</div>
-                    @(User.Identity?.IsAuthenticated == true ? User.Identity.Name : "Ej inloggad")
+                    <div class="small">Logged in as:</div>
+                    @(User.Identity?.IsAuthenticated == true ? User.Identity.Name : "Not logged in")
                 </div>
             </nav>
         </div>

@@ -1,27 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace BankApp.Data
 {
     public class DataInitializer
     {
-        private readonly ApplicationDbContext _dbcontext;
+        private readonly ApplicationDbContext _dbContext;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
 
         public DataInitializer(ApplicationDbContext dbContext, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
         {
-            _dbcontext = dbContext;
+            _dbContext = dbContext;
             _userManager = userManager;
             _roleManager = roleManager;
         }
 
         public async Task SeedDataAsync()
         {
-            await _dbcontext.Database.MigrateAsync();
+            await _dbContext.Database.MigrateAsync();
             await SeedRolesAsync();
             await SeedUsersAsync();
         }
@@ -68,5 +65,5 @@ namespace BankApp.Data
 
             await _userManager.AddToRoleAsync(user, role);
         }
-    }   
+    }
 }

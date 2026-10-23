@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace BankApp.Data
+﻿namespace BankApp.Data
 {
     public static class Roles
     {
