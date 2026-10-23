@@ -1,0 +1,14 @@
+﻿using AutoMapper;
+using BankApp.Data.DTOs;
+using BankApp.Web.ViewModels;
+
+namespace BankApp.Web.Profiles
+{
+    public class CustomerProfile : Profile
+    {
+        public CustomerProfile()
+        {
+            CreateMap<CustomerSearchResultDto, CustomerSearchViewModel>();
+        }
+    }
+}

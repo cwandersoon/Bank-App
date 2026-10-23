@@ -1,0 +1,10 @@
+﻿using BankApp.Data.DTOs;
+using BankApp.Data.Infrastructure.Paging;
+
+namespace BankApp.Services
+{
+    public interface ICustomerService
+    {
+        Task<PagedResult<CustomerSearchResultDto>> SearchCustomersAsync(string? q, string? sortColumn, string? sortOrder, int page);
+    }
+}
