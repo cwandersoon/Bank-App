@@ -9,6 +9,8 @@ namespace BankApp.Web.Profiles
         public CustomerProfile()
         {
             CreateMap<CustomerSearchResultDto, CustomerSearchViewModel>();
+            CreateMap<CustomerDetailsDto, CustomerDetailsViewModel>();
+            CreateMap<CustomerAccountDto, CustomerAccountViewModel>();
         }
     }
 }

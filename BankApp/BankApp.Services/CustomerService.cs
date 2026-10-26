@@ -1,6 +1,7 @@
 ﻿using BankApp.Data;
 using BankApp.Data.DTOs;
 using BankApp.Data.Infrastructure.Paging;
+using Microsoft.EntityFrameworkCore;
 
 namespace BankApp.Services
 {
@@ -48,5 +49,40 @@ namespace BankApp.Services
             return await dtoQuery.GetPagedAsync(page, 50);
         }
 
+        public async Task<CustomerDetailsDto?> GetCustomerDetailsAsync(int customerId)
+        {
+            return await _dbContext.Customers
+                 .Where(c => c.CustomerId == customerId)
+                 .Select(c => new CustomerDetailsDto
+                 {
+                     CustomerId = c.CustomerId,
+                     Gender = c.Gender,
+                     Givenname = c.Givenname,
+                     Surname = c.Surname,
+                     Streetaddress = c.Streetaddress,
+                     City = c.City,
+                     Zipcode = c.Zipcode,
+                     Country = c.Country,
+                     CountryCode = c.CountryCode,
+                     Birthday = c.Birthday,
+                     NationalId = c.NationalId,
+                     Telephonecountrycode = c.Telephonecountrycode,
+                     Telephonenumber = c.Telephonenumber,
+                     Emailaddress = c.Emailaddress,
+                     Accounts = c.Dispositions
+                         .OrderBy(d => d.AccountId)
+                         .Select(d => new CustomerAccountDto
+                         {
+                             AccountId = d.AccountId,
+                             Type = d.Type,
+                             Frequency = d.Account.Frequency,
+                             Created = d.Account.Created,
+                             Balance = d.Account.Balance
+                         })
+                         .ToList(),
+                     TotalBalance = c.Dispositions.Sum(d => d.Account.Balance)
+                 })
+                 .FirstOrDefaultAsync();
+        }
     }
 }

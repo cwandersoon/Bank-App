@@ -1,0 +1,111 @@
+﻿@page
+@model BankApp.Web.Pages.Customers.DetailsModel
+@{
+    ViewData["Title"] = "Customer details";
+}
+
+<h1>Customer details</h1>
+
+<form method="get" class="mb-4">
+    <div class="input-group">
+        <input type="number" name="id" value="@Model.CustomerId" min="1" class="form-control" placeholder="Customer number..." />
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-magnifying-glass"></i> Search
+        </button>
+    </div>
+</form>
+
+@if (Model.CustomerNotFound)
+{
+    <div class="alert alert-warning">
+        Customer @Model.CustomerId not found.
+    </div>
+}
+@if (Model.Customer != null)
+{
+    <div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-user me-1"></i> Customer
+    </div>
+    <div class="card-body">
+    <dl class="row">
+        <dt class="col-sm-3">Customer Number</dt>
+        <dd class="col-sm-9">@Model.Customer.CustomerId</dd>
+        <hr class="col-12 my-2">
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Model.Customer.FullName</dd>
+        <hr class="col-12 my-2">
+        <dt class="col-sm-3">Gender</dt>
+        <dd class="col-sm-9">@Model.Customer.Gender</dd>
+        <hr class="col-12 my-2">
+        <dt class="col-sm-3">Address</dt>
+        <dd class="col-sm-9">@Model.Customer.Address</dd>
+        <hr class="col-12 my-2">
+        <dt class="col-sm-3">Country</dt>
+        <dd class="col-sm-9">@Model.Customer.Country</dd>
+        <hr class="col-12 my-2">
+        <dt class="col-sm-3">Country Code</dt>
+        <dd class="col-sm-9">@Model.Customer.CountryCode</dd>
+        <hr class="col-12 my-2">
+        <dt class="col-sm-3">Birthday</dt>
+        <dd class="col-sm-9">@Model.Customer.Birthday?.ToString("yyyy-MM-dd")</dd>
+        <hr class="col-12 my-2">
+        <dt class="col-sm-3">National Id</dt>
+        <dd class="col-sm-9">@Model.Customer.NationalId</dd>
+        <hr class="col-12 my-2">
+        @if (Model.Customer.Telephonecountrycode != null)
+        {
+            <dt class="col-sm-3">Telephone Number</dt>
+            <dd class="col-sm-9">+@Model.Customer.Telephonecountrycode @Model.Customer.Telephonenumber</dd>
+            <hr class="col-12 my-2">
+        }
+        else
+        {
+            <dt class="col-sm-3">Telephone Number</dt>
+            <dd class="col-sm-9">@Model.Customer.Telephonenumber</dd>
+            <hr class="col-12 my-2">
+        }
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Customer.Emailaddress</dd>
+        <hr class="col-12 my-2">
+    </dl>
+    </div>
+    </div>
+
+    <div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-wallet me-1"></i> Accounts
+    </div>
+    <div class="card-body">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Account no.</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                    <th>Frequency</th>
+                    <th class="text-end">Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var account in Model.Customer.Accounts)
+                {
+                    <tr>
+                        <td><a asp-page="/Accounts/Details" asp-route-id="@account.AccountId">@account.AccountId</a></td>
+                        <td>@account.Type</td>
+                        <td>@account.Created.ToString("yyyy-MM-dd")</td>
+                        <td>@account.Frequency</td>
+                        <td class="text-end">@account.Balance.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold">
+                    <td colspan="4">Total balance</td>
+                    <td class="text-end">@Model.Customer.TotalBalance.ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+}

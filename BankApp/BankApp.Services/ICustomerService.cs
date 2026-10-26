@@ -6,5 +6,6 @@ namespace BankApp.Services
     public interface ICustomerService
     {
         Task<PagedResult<CustomerSearchResultDto>> SearchCustomersAsync(string? q, string? sortColumn, string? sortOrder, int page);
+        Task<CustomerDetailsDto?> GetCustomerDetailsAsync(int customerId);
     }
 }
