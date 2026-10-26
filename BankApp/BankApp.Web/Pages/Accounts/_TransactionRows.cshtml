@@ -1,0 +1,12 @@
+﻿@model List<BankApp.Web.ViewModels.TransactionViewModel>
+
+@foreach (var transaction in Model)
+{
+    <tr>
+        <td>@transaction.Date.ToString("yyyy-MM-dd")</td>
+        <td>@transaction.Type</td>
+        <td>@transaction.Operation</td>
+        <td>@transaction.Amount.ToString("N2")</td>
+        <td>@transaction.Balance.ToString("N2")</td>
+    </tr>
+}

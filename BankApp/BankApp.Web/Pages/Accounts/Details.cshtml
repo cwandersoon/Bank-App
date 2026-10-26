@@ -1,0 +1,92 @@
+﻿@page
+@model BankApp.Web.Pages.Accounts.DetailsModel
+@{
+    ViewData["Title"] = "Account details";
+}
+
+<h1>Account details</h1>
+
+@if (Model.AccountNotFound)
+{
+    <div class="alert alert-warning">
+        Account @Model.AccountId not found.
+    </div>
+}
+
+@if (Model.Account != null)
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-wallet me-1"></i> Account
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Account Number</dt>
+                <dd class="col-sm-9">@Model.Account.AccountId</dd>
+                <hr class="col-12 my-2">
+                <dt class="col-sm-3">Balance</dt>
+                <dd class="col-sm-9">@Model.Account.Balance.ToString("N2")</dd>
+                <hr class="col-12 my-2">
+                <dt class="col-sm-3">Created</dt>
+                <dd class="col-sm-9">@Model.Account.Created.ToString("yyyy-MM-dd")</dd>
+                <hr class="col-12 my-2">
+                <dt class="col-sm-3">Frequency</dt>
+                <dd class="col-sm-9">@Model.Account.Frequency</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-right-left me-1"></i> Transactions
+        </div>
+        <div class="card-body">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Operation</th>
+                        <th>Amount</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody id="transactions">
+                    <partial name="_TransactionRows" model="Model.Transactions" />
+                </tbody>
+            </table>
+            @if (Model.Account.TransactionCount > 20)
+            {
+                <div class="text-center mt-3">
+                    <button id="showMore" class="btn btn-secondary"
+                            data-account-id="@Model.Account.AccountId"
+                            data-total="@Model.Account.TransactionCount">
+                        Show more
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        const button = document.getElementById('showMore');
+        const tbody = document.getElementById('transactions');
+
+        button?.addEventListener('click', async () => {
+            const id = button.dataset.accountId;
+            const total = Number(button.dataset.total);
+            let loaded = tbody.rows.length;
+
+            const response = await fetch(`?handler=MoreTransactions&id=${id}&skip=${loaded}`);
+            const html = await response.text();
+
+            tbody.insertAdjacentHTML('beforeend', html);
+
+            if (tbody.rows.length >= total) {
+                button.style.display = 'none';
+            }
+        });
+    </script>
+}
