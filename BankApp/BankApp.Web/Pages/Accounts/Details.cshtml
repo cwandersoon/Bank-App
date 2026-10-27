@@ -6,6 +6,10 @@
 
 <h1>Account details</h1>
 
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
 @if (Model.AccountNotFound)
 {
     <div class="alert alert-warning">
@@ -18,6 +22,11 @@
     <div class="card mb-4">
         <div class="card-header">
             <i class="fas fa-wallet me-1"></i> Account
+        </div>
+        <div class="card-body">
+            <a asp-page="./Deposit" asp-route-id="@Model.Account.AccountId" class="btn btn-success">Deposit</a>
+            <a asp-page="./Withdraw" asp-route-id="@Model.Account.AccountId" class="btn btn-warning">Withdraw</a>
+            <a asp-page="./Transfer" asp-route-id="@Model.Account.AccountId" class="btn btn-primary">Transfer</a>
         </div>
         <div class="card-body">
             <dl class="row">
@@ -47,8 +56,8 @@
                         <th>Date</th>
                         <th>Type</th>
                         <th>Operation</th>
-                        <th>Amount</th>
-                        <th>Balance</th>
+                        <th class="text-end">Amount</th>
+                        <th class="text-end">Balance</th>
                     </tr>
                 </thead>
                 <tbody id="transactions">

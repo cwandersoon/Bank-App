@@ -6,7 +6,7 @@
         <td>@transaction.Date.ToString("yyyy-MM-dd")</td>
         <td>@transaction.Type</td>
         <td>@transaction.Operation</td>
-        <td>@transaction.Amount.ToString("N2")</td>
-        <td>@transaction.Balance.ToString("N2")</td>
+        <td class="text-end">@transaction.Amount.ToString("N2")</td>
+        <td class="text-end">@transaction.Balance.ToString("N2")</td>
     </tr>
 }

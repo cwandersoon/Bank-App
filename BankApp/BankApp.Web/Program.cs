@@ -1,7 +1,9 @@
 using BankApp.Data;
 using BankApp.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +30,14 @@ using (var scope = app.Services.CreateScope())
     var dataInitializer = scope.ServiceProvider.GetRequiredService<DataInitializer>();
     await dataInitializer.SeedDataAsync();
 }
+
+var culture = new CultureInfo("en-US");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(culture),
+    SupportedCultures = new List<CultureInfo> { culture },
+    SupportedUICultures = new List<CultureInfo> { culture }
+});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

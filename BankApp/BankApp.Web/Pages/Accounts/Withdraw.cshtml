@@ -1,0 +1,29 @@
+﻿@page
+@model BankApp.Web.Pages.Accounts.WithdrawModel
+@{
+    ViewData["Title"] = "Withdraw";
+}
+<div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-right-left me-1"></i> Withdraw
+        </div>
+        <div class="card-body">
+              <p>Account <strong>@Model.AccountId</strong> – current balance: <strong>@Model.Balance.ToString("N2")</strong></p>
+              <form method="post">
+                  <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                  <div class="mb-2">
+                      <label asp-for="Amount" class="form-label"></label>
+                      <input asp-for="Amount" class="form-control" />
+                      <span asp-validation-for="Amount" class="text-danger"></span>
+                  </div>
+                  <div class="mt-2">
+                      <button type="submit" class="btn btn-primary">Withdraw</button>
+                      <a asp-page="/Accounts/Details" asp-route-id="@Model.AccountId" class="btn btn-secondary">Cancel</a>
+                  </div>
+              </form>
+        </div>
+    </div>
+
+  @section Scripts {
+      <partial name="_ValidationScriptsPartial" />
+  }

@@ -24,7 +24,8 @@ namespace BankApp.Web.Pages.Customers
         {
             CustomerId = id;
 
-            if (id == null) return;
+            if (id == null)
+                return;
 
             var customerDto = await _customerService.GetCustomerDetailsAsync((int)id);
             if (customerDto == null)
