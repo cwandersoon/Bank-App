@@ -11,6 +11,7 @@ namespace BankApp.Web.Profiles
             CreateMap<CustomerSearchResultDto, CustomerSearchViewModel>();
             CreateMap<CustomerDetailsDto, CustomerDetailsViewModel>();
             CreateMap<CustomerAccountDto, CustomerAccountViewModel>();
+            CreateMap<CustomerFormViewModel, CustomerFormDto>().ReverseMap();
         }
     }
 }

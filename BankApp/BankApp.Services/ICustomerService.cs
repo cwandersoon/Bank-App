@@ -7,5 +7,8 @@ namespace BankApp.Services
     {
         Task<PagedResult<CustomerSearchResultDto>> SearchCustomersAsync(string? q, string? sortColumn, string? sortOrder, int page);
         Task<CustomerDetailsDto?> GetCustomerDetailsAsync(int customerId);
+        Task<int> CreateCustomerAsync(CustomerFormDto customerFormDto);
+        Task<CustomerFormDto?> GetCustomerForEditAsync(int id);
+        Task<bool> UpdateCustomerAsync(int id, CustomerFormDto customerFormDto);
     }
 }

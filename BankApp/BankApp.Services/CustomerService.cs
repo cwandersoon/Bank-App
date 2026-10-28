@@ -1,5 +1,6 @@
 ﻿using BankApp.Data;
 using BankApp.Data.DTOs;
+using BankApp.Data.Entities;
 using BankApp.Data.Infrastructure.Paging;
 using Microsoft.EntityFrameworkCore;
 
@@ -84,5 +85,98 @@ namespace BankApp.Services
                  })
                  .FirstOrDefaultAsync();
         }
+
+        public async Task<int> CreateCustomerAsync(CustomerFormDto customerFormDto)
+        {
+            var country = CountryInfo.GetCountryByCode(customerFormDto.CountryCode);
+
+            if (country == null)
+                throw new ArgumentException("Invalid country code", nameof(customerFormDto));
+
+            var customer = new Customer
+            {
+                Givenname = customerFormDto.Givenname,
+                Surname = customerFormDto.Surname,
+                Gender = customerFormDto.Gender,
+                Streetaddress = customerFormDto.Streetaddress,
+                City = customerFormDto.City,
+                Zipcode = customerFormDto.Zipcode,
+                Country = country.Name,
+                CountryCode = country.CountryCode,
+                Birthday = customerFormDto.Birthday,
+                NationalId = customerFormDto.NationalId,
+                Telephonecountrycode = country.Telephonecountrycode,
+                Telephonenumber = customerFormDto.Telephonenumber,
+                Emailaddress = customerFormDto.Emailaddress
+            };
+
+            var account = new Account
+            {
+                Balance = 0,
+                Created = DateOnly.FromDateTime(DateTime.Now),
+                Frequency = AccountFrequencies.Monthly
+            };
+
+            var disposition = new Disposition
+            {
+                Type = DispositionTypes.Owner,
+                Customer = customer,
+                Account = account
+            };
+
+            _dbContext.Dispositions.Add(disposition);
+            await _dbContext.SaveChangesAsync();
+
+            return customer.CustomerId;
+        }
+
+        public async Task<CustomerFormDto?> GetCustomerForEditAsync(int id)
+        {
+            return await _dbContext.Customers
+                .Where(c => c.CustomerId == id)
+                .Select(c => new CustomerFormDto
+                {
+                    Givenname = c.Givenname,
+                    Surname = c.Surname,
+                    Gender = c.Gender,
+                    Streetaddress = c.Streetaddress,
+                    City = c.City,
+                    Zipcode = c.Zipcode,
+                    CountryCode = c.CountryCode,
+                    Birthday = c.Birthday,
+                    NationalId = c.NationalId,
+                    Telephonenumber = c.Telephonenumber,
+                    Emailaddress = c.Emailaddress
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<bool> UpdateCustomerAsync(int id, CustomerFormDto customerFormDto)
+        {
+            var customer = await _dbContext.Customers.FirstOrDefaultAsync(c => c.CustomerId == id);
+            if (customer == null)
+                return false;
+
+            var country = CountryInfo.GetCountryByCode(customerFormDto.CountryCode);
+            if (country == null)
+                throw new ArgumentException("Invalid country code", nameof(customerFormDto));
+
+            customer.Givenname = customerFormDto.Givenname;
+            customer.Surname = customerFormDto.Surname;
+            customer.Gender = customerFormDto.Gender;
+            customer.Streetaddress = customerFormDto.Streetaddress;
+            customer.City = customerFormDto.City;
+            customer.Zipcode = customerFormDto.Zipcode;
+            customer.Country = country.Name;
+            customer.CountryCode = country.CountryCode;
+            customer.Birthday = customerFormDto.Birthday;
+            customer.NationalId = customerFormDto.NationalId;
+            customer.Telephonecountrycode = country.Telephonecountrycode;
+            customer.Telephonenumber = customerFormDto.Telephonenumber;
+            customer.Emailaddress = customerFormDto.Emailaddress;
+
+            await _dbContext.SaveChangesAsync();
+            return true;
+         }
     }
 }
