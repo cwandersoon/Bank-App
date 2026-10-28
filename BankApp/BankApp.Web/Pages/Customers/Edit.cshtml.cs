@@ -37,8 +37,11 @@ namespace BankApp.Web.Pages.Customers
         {
             CustomerId = id;
 
-            if (Input.Birthday > DateOnly.FromDateTime(DateTime.Today))
-                ModelState.AddModelError("Input.Birthday", "Date of birth cannot be in the future.");
+            if (!string.IsNullOrWhiteSpace(Input.NationalId) &&
+                await _customerService.NationalIdExistsAsync(Input.NationalId, id))
+                    {
+                        ModelState.AddModelError("Input.NationalId", "A customer with this national ID already exists.");
+                    }
 
             if (!ModelState.IsValid)
                 return Page();
@@ -49,8 +52,8 @@ namespace BankApp.Web.Pages.Customers
             if (!updatedCustomer)
                 return NotFound();
 
-            TempData["SuccessMessage"] = $"Customer {Input.Givenname} {Input.Surname} has been updated successfully";
-            return RedirectToPage("/Customers/Details", new { id = id });
+            TempData["SuccessMessage"] = $"Customer {Input.Givenname.Trim()} {Input.Surname.Trim()} has been updated successfully";
+            return RedirectToPage("/Customers/Details", new { id });
         }
     }
 }

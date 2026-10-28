@@ -95,19 +95,19 @@ namespace BankApp.Services
 
             var customer = new Customer
             {
-                Givenname = customerFormDto.Givenname,
-                Surname = customerFormDto.Surname,
+                Givenname = customerFormDto.Givenname.Trim(),
+                Surname = customerFormDto.Surname.Trim(),
                 Gender = customerFormDto.Gender,
-                Streetaddress = customerFormDto.Streetaddress,
-                City = customerFormDto.City,
-                Zipcode = customerFormDto.Zipcode,
+                Streetaddress = customerFormDto.Streetaddress.Trim(),
+                City = customerFormDto.City.Trim(),
+                Zipcode = customerFormDto.Zipcode.Trim(),
                 Country = country.Name,
                 CountryCode = country.CountryCode,
                 Birthday = customerFormDto.Birthday,
-                NationalId = customerFormDto.NationalId,
+                NationalId = customerFormDto.NationalId?.Trim(),
                 Telephonecountrycode = country.Telephonecountrycode,
-                Telephonenumber = customerFormDto.Telephonenumber,
-                Emailaddress = customerFormDto.Emailaddress
+                Telephonenumber = customerFormDto.Telephonenumber?.Trim(),
+                Emailaddress = customerFormDto.Emailaddress?.Trim()
             };
 
             var account = new Account
@@ -161,22 +161,30 @@ namespace BankApp.Services
             if (country == null)
                 throw new ArgumentException("Invalid country code", nameof(customerFormDto));
 
-            customer.Givenname = customerFormDto.Givenname;
-            customer.Surname = customerFormDto.Surname;
+            customer.Givenname = customerFormDto.Givenname.Trim();
+            customer.Surname = customerFormDto.Surname.Trim();
             customer.Gender = customerFormDto.Gender;
-            customer.Streetaddress = customerFormDto.Streetaddress;
-            customer.City = customerFormDto.City;
-            customer.Zipcode = customerFormDto.Zipcode;
+            customer.Streetaddress = customerFormDto.Streetaddress.Trim();
+            customer.City = customerFormDto.City.Trim();
+            customer.Zipcode = customerFormDto.Zipcode.Trim();
             customer.Country = country.Name;
             customer.CountryCode = country.CountryCode;
             customer.Birthday = customerFormDto.Birthday;
-            customer.NationalId = customerFormDto.NationalId;
+            customer.NationalId = customerFormDto.NationalId?.Trim();
             customer.Telephonecountrycode = country.Telephonecountrycode;
-            customer.Telephonenumber = customerFormDto.Telephonenumber;
-            customer.Emailaddress = customerFormDto.Emailaddress;
+            customer.Telephonenumber = customerFormDto.Telephonenumber?.Trim();
+            customer.Emailaddress = customerFormDto.Emailaddress?.Trim();
 
             await _dbContext.SaveChangesAsync();
             return true;
          }
+        public async Task<bool> NationalIdExistsAsync(string nationalId, int? exceptCustomerId = null)
+        {
+            var trimmed = nationalId.Trim();
+
+            return await _dbContext.Customers.AnyAsync(c =>
+                c.NationalId == trimmed &&
+                (exceptCustomerId == null || c.CustomerId != exceptCustomerId));
+        }
     }
 }

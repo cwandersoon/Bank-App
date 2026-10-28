@@ -10,5 +10,6 @@ namespace BankApp.Services
         Task<int> CreateCustomerAsync(CustomerFormDto customerFormDto);
         Task<CustomerFormDto?> GetCustomerForEditAsync(int id);
         Task<bool> UpdateCustomerAsync(int id, CustomerFormDto customerFormDto);
+        Task<bool> NationalIdExistsAsync(string nationalId, int? exceptCustomerId = null);
     }
 }

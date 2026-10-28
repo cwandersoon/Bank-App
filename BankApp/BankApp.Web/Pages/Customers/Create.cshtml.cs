@@ -26,8 +26,11 @@ namespace BankApp.Web.Pages.Customers
         }
         public async Task<IActionResult> OnPostAsync()
         {
-            if (Input.Birthday > DateOnly.FromDateTime(DateTime.Today))
-                ModelState.AddModelError("Input.Birthday", "Date of birth cannot be in the future.");
+            if (!string.IsNullOrWhiteSpace(Input.NationalId) &&
+                await _customerService.NationalIdExistsAsync(Input.NationalId))
+                    {
+                        ModelState.AddModelError("Input.NationalId", "A customer with this national ID already exists.");
+                    }
 
             if (!ModelState.IsValid)
                 return Page();
@@ -35,7 +38,7 @@ namespace BankApp.Web.Pages.Customers
             var customerFormDto = _mapper.Map<CustomerFormDto>(Input);
             var customerId = await _customerService.CreateCustomerAsync(customerFormDto);
 
-            TempData["SuccessMessage"] = $"Customer {Input.Givenname} {Input.Surname} has been created successfully with Id {customerId}.";
+            TempData["SuccessMessage"] = $"Customer {Input.Givenname.Trim()} {Input.Surname.Trim()} has been created successfully with Id {customerId}.";
             return RedirectToPage("/Customers/Details", new { id = customerId });
         }
     }
