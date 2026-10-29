@@ -13,7 +13,7 @@ namespace BankApp.Web.Pages.Customers
     public class CreateModel : PageModel
     {
         [BindProperty]
-        public CustomerFormViewModel Input { get; set; } = new CustomerFormViewModel();
+        public CustomerFormViewModel Input { get; set; } = new();
         private readonly ICustomerService _customerService;
         private readonly IMapper _mapper;
         public CreateModel(ICustomerService customerService, IMapper mapper)

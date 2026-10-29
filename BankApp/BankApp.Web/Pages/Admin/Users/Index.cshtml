@@ -1,8 +1,75 @@
 ﻿@page
 @model BankApp.Web.Pages.Admin.Users.IndexModel
+@using BankApp.Data
 @{
     ViewData["Title"] = "Users";
 }
 
 <h1>Users</h1>
-<p>User administration coming soon</p>
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+@if (TempData["ErrorMessage"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<div class="row">
+    <div class="col-xl-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-users me-1"></i> System users</span>
+                <a asp-page="./Create" class="btn btn-primary btn-sm">
+                    <i class="fas fa-user-plus me-1"></i> Create user
+                </a>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th class="text-end pe-5">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model.Users)
+                        {
+                            var isCurrentUser = user.Id == Model.CurrentUserId;
+                            <tr>
+                                <td>@user.Email</td>
+                                <td>
+                                    @if (user.Role == Roles.Admin)
+                                    {
+                                        <span class="badge bg-primary">Admin</span>
+                                    }
+                                    else if (user.Role == Roles.Cashier)
+                                    {
+                                        <span class="badge bg-info">Cashier</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">No role</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <a asp-page="./Edit" asp-route-id="@user.Id" class="btn btn-sm btn-primary">Edit</a>
+                                    @if (isCurrentUser)
+                                    {
+                                        <a class="btn btn-sm btn-secondary disabled" aria-disabled="true">Delete</a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-page="./Delete" asp-route-id="@user.Id" class="btn btn-sm btn-danger">Delete</a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
