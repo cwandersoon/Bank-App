@@ -20,5 +20,13 @@
 
             return Countries.FirstOrDefault(c => c.CountryCode == countryCode);
         }
+
+        public static CountryInfo? GetCountryByName(string? name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                return null;
+
+            return Countries.FirstOrDefault(c => c.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        }
     }
 }

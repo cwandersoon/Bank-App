@@ -1,0 +1,55 @@
+﻿@page
+@model BankApp.Web.Pages.Countries.DetailsModel
+@{
+    ViewData["Title"] = Model.CountryName;
+}
+
+<h1>@Model.CountryName</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item"><a asp-page="/Index">Home</a></li>
+    <li class="breadcrumb-item active">@Model.CountryName</li>
+</ol>
+
+    <div class="col-xl-4 mb-4">
+        @if (Model.Statistics != null)
+        {
+            <partial name="_CountryCard" model="Model.Statistics" />
+        }
+    </div>
+    <div class="col-xl-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-trophy me-2"></i>Top 10 customers by total balance
+            </div>
+            <div class="card-body">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Customer no.</th>
+                            <th>Name</th>
+                            <th>City</th>
+                            <th class="text-end">Accounts</th>
+                            <th class="text-end">Total balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.TopCustomers.Count; i++)
+                        {
+                            var customer = Model.TopCustomers[i];
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td>@customer.CustomerId</td>
+                                <td>@customer.FullName</td>
+                                <td>@customer.City</td>
+                                <td class="text-end">@customer.NumberOfAccounts</td>
+                                <td class="text-end">@customer.TotalBalance.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+<p class="small text-muted">Generated @Model.GeneratedAt.ToString("HH:mm:ss")</p>

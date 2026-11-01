@@ -21,6 +21,7 @@ builder.Services.AddScoped<IStatisticsService, StatisticsService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddResponseCaching();
 builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
 builder.Services.AddAuthorization(options =>
 {
@@ -63,11 +64,9 @@ else
 }
 
 app.UseHttpsRedirection();
-
+app.UseResponseCaching();
 app.UseRouting();
-
 app.UseAuthorization();
-
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();

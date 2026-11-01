@@ -1,0 +1,18 @@
+﻿@model BankApp.Web.ViewModels.CountryStatisticsViewModel
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-flag me-2"></i>@Model.Country
+    </div>
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <span>Customers</span><span>@Model.NumberOfCustomers</span>
+        </div>
+        <div class="d-flex justify-content-between">
+            <span>Accounts</span><span>@Model.NumberOfAccounts</span>
+        </div>
+        <div class="d-flex justify-content-between fw-bold mt-2">
+            <span>Total balance</span><span>@Model.TotalBalance.ToString("N2")</span>
+        </div>
+    </div>
+</div>

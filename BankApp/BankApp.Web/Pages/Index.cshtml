@@ -9,32 +9,14 @@
     <li class="breadcrumb-item active">Customers, accounts and total balance per country</li>
 </ol>
 
-<div class="card mb-4">
-    <div class="card-header">
-        <i class="fas fa-earth-europe me-1"></i>
-        Countries
-    </div>
-    <div class="card-body">
-        <table class="table table-hover mb-0">
-            <thead>
-                <tr>
-                    <th>Country</th>
-                    <th class="text-end">Customers</th>
-                    <th class="text-end">Accounts</th>
-                    <th class="text-end">Total balance</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var country in Model.Countries)
-                {
-                    <tr>
-                        <td>@country.Country</td>
-                        <td class="text-end">@country.NumberOfCustomers</td>
-                        <td class="text-end">@country.NumberOfAccounts</td>
-                        <td class="text-end">@country.TotalBalance.ToString("N2")</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+<div class="row col-xxl-6">
+    @foreach (var country in Model.Countries)
+    {
+        <div class="col-6 mb-4">
+            <a asp-page="/Countries/Details" asp-route-country="@country.Country" class="text-decoration-none text-black">
+                <partial name="_CountryCard" model="country" />
+            </a>
+        </div>
+    }
 </div>
+<p class="text-muted small">Click a country to see its top 10 customers.</p>

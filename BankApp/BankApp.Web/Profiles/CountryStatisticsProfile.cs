@@ -9,6 +9,7 @@ namespace BankApp.Web.Profiles
         public CountryStatisticsProfile()
         {
             CreateMap<CountryStatisticsDto, CountryStatisticsViewModel>();
+            CreateMap<TopCustomerDto, TopCustomerViewModel>();
         }
     }
 }

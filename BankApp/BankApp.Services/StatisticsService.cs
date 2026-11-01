@@ -26,5 +26,26 @@ namespace BankApp.Services
                 .OrderBy(dto => dto.Country)
                 .ToListAsync();
         }
+
+        public async Task<List<TopCustomerDto>> GetTopCustomersAsync(string country)
+        {
+            return await _dbContext.Customers
+                .Where(c => c.Country == country)
+                .Select(c => new TopCustomerDto
+                {
+                    CustomerId = c.CustomerId,
+                    Givenname = c.Givenname,
+                    Surname = c.Surname,
+                    City = c.City,
+                    NumberOfAccounts = c.Dispositions.Count(d => d.Type == DispositionTypes.Owner),
+                    TotalBalance = c.Dispositions
+                        .Where(d => d.Type == DispositionTypes.Owner)
+                        .Sum(d => d.Account.Balance)
+                })
+                .OrderByDescending(dto => dto.TotalBalance)
+                .ThenBy(dto => dto.CustomerId)
+                .Take(10)
+                .ToListAsync();
+        }
     }
 }
