@@ -38,7 +38,7 @@ namespace BankApp.Web.Pages.Countries
             var topCustomers = await _statisticsService.GetTopCustomersAsync(countryInfo.Name);
             TopCustomers = _mapper.Map<List<TopCustomerViewModel>>(topCustomers);
 
-            GeneratedAt = DateTime.UtcNow;
+            GeneratedAt = DateTime.Now;
             return Page();
         }
     }

@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BankApp.Web.Pages.Accounts
 {
-    [Authorize(Roles = Roles.Admin + "," + Roles.Cashier)]
     public class DetailsModel : PageModel
     {
         private const int PageSize = 20;
@@ -43,6 +42,7 @@ namespace BankApp.Web.Pages.Accounts
 
         public async Task<IActionResult> OnGetMoreTransactionsAsync(int id, int skip)
         {
+            if (skip < 0) skip = 0;
             var transactions = await _accountService.GetTransactionsAsync(id, skip, PageSize);
             var viewModels = _mapper.Map<List<TransactionViewModel>>(transactions);
 

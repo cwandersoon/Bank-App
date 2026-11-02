@@ -9,7 +9,7 @@ namespace BankApp.Web.Pages.Admin.Users
 {
     public class IndexModel : PageModel
     {
-        public List<UserListViewModel> Users = new();
+        public List<UserListViewModel> Users { get; set; } = new();
         public string? CurrentUserId { get; set; }
         private readonly IUserService _userService;
         private readonly IMapper _mapper;

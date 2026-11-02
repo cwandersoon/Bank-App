@@ -20,7 +20,7 @@ namespace BankApp.Web.Pages.Admin.Users
             _mapper = mapper;
         }
 
-        public void OnGetAsync()
+        public void OnGet()
         {
         }
         public async Task<IActionResult> OnPostAsync()

@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BankApp.Web.ViewModels
 {
-    public class CustomerFormViewModel
+    public class CustomerFormViewModel : IValidatableObject
     {
         [Required(ErrorMessage = "{0} is required.")]
         [StringLength(100, ErrorMessage = "{0} can be at most {1} characters.")]
@@ -52,7 +52,7 @@ namespace BankApp.Web.ViewModels
         public DateOnly? Birthday { get; set; }
 
         [StringLength(20, ErrorMessage = "{0} can be at most {1} characters.")]
-        [RegularExpression(ValidationPatterns.NationalId, ErrorMessage = "{0} can only contain digits, letters, + and -.")]
+        [RegularExpression(ValidationPatterns.NationalId, ErrorMessage = "{0} can only contain digits, + and -.")]
         [Display(Name = "National ID")]
         public string? NationalId { get; set; }
 

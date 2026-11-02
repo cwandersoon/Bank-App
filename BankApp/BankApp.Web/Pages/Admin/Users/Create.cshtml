@@ -4,12 +4,11 @@
     ViewData["Title"] = "Create user";
 }
 
-<div class="row">
-    <div class="col-xl-8">
-        <div class="card mb-4">
-            <div class="card-header">
+<div class="col-xl-8">
+    <div class="card mb-4">
+        <div class="card-header">
                 <i class="fas fa-user-plus me-1"></i> Create user
-            </div>
+            </div>       
             <div class="card-body">
                 <form method="post">
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
@@ -48,9 +47,8 @@
                     </div>
                 </form>
             </div>
-        </div>
-    </div>
-</div>
+        </div>        
+</div>    
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

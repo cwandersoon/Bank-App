@@ -17,7 +17,7 @@ namespace BankApp.Services
         public async Task<PagedResult<CustomerSearchResultDto>> SearchCustomersAsync(string? q, string? sortColumn, string? sortOrder, int page)
         {
             var query = _dbContext.Customers.AsQueryable();
-
+            q = q?.Trim();
             if (!string.IsNullOrEmpty(q))
             {
                 query = query.Where(c => c.Givenname.Contains(q) || c.Surname.Contains(q) || c.City.Contains(q) || (c.Givenname + " " + c.Surname).Contains(q));

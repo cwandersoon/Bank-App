@@ -1,5 +1,4 @@
-﻿using BankApp.Data;
-using BankApp.Data.DTOs;
+﻿using BankApp.Data.DTOs;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -74,6 +73,11 @@ namespace BankApp.Services
             if (user == null)
                 return Failed("User not found");
 
+            var email = userFormDto.Email.Trim();
+            var existing = await _userManager.FindByEmailAsync(email);
+            if (existing != null && existing.Id != user.Id)
+                return Failed("Email is already taken.");
+
             if (!string.IsNullOrWhiteSpace(userFormDto.Password))
             {
                 var token = await _userManager.GeneratePasswordResetTokenAsync(user);
@@ -82,7 +86,6 @@ namespace BankApp.Services
                     return passwordResult;
             }
 
-            var email = userFormDto.Email.Trim();
             user.Email = email;
             user.UserName = email;
             var updateResult = await _userManager.UpdateAsync(user);

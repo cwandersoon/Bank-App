@@ -7,7 +7,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BankApp.Web.Pages.Accounts
 {
-    [Authorize(Roles = Roles.Admin + "," + Roles.Cashier)]
     public class DepositModel : PageModel
     {
         private readonly IAccountService _accountService;

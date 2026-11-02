@@ -2,10 +2,6 @@
 using BankApp.Data.DTOs;
 using BankApp.Data.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Client;
-using Microsoft.Identity.Client.NativeInterop;
-using System.Security.Principal;
-
 
 namespace BankApp.Services
 {

@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BankApp.Web.Pages.Customers
 {
-    [Authorize(Roles = Roles.Admin + "," + Roles.Cashier)]
     public class DetailsModel : PageModel
     {
         public CustomerDetailsViewModel? Customer { get; set; }

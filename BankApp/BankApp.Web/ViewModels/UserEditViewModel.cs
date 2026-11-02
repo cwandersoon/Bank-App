@@ -25,7 +25,7 @@ namespace BankApp.Web.ViewModels
         public string? ConfirmNewPassword { get; set; }
 
         [Required(ErrorMessage = "{0} is required.")]
-        [RegularExpression("^(Admin|Cashier)$", ErrorMessage = "Please choose a valid role.")]
+        [RegularExpression("^(" + Data.Roles.Admin + "|" + Data.Roles.Cashier + ")$", ErrorMessage = "Please choose a valid role.")]
         [Display(Name = "Role")]
         public string Role { get; set; } = string.Empty;
 
