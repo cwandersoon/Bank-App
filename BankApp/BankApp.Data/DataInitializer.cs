@@ -38,17 +38,13 @@ namespace BankApp.Data
         private async Task AddRoleIfNotExistsAsync(string roleName)
         {
             if (!await _roleManager.RoleExistsAsync(roleName))
-            {
                 await _roleManager.CreateAsync(new IdentityRole(roleName));
-            }
         }
 
         private async Task AddUserIfNotExistsAsync(string email, string password, string role)
         {
             if (await _userManager.FindByEmailAsync(email) != null)
-            {
                 return;
-            }
 
             var user = new IdentityUser
             {
@@ -59,9 +55,7 @@ namespace BankApp.Data
 
             var result = await _userManager.CreateAsync(user, password);
             if (!result.Succeeded)
-            {
                 throw new InvalidOperationException(string.Join(", ", result.Errors.Select(e => e.Description)));
-            }
 
             await _userManager.AddToRoleAsync(user, role);
         }

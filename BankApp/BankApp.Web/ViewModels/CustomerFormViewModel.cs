@@ -52,7 +52,7 @@ namespace BankApp.Web.ViewModels
         public DateOnly? Birthday { get; set; }
 
         [StringLength(20, ErrorMessage = "{0} can be at most {1} characters.")]
-        [RegularExpression(ValidationPatterns.NationalId, ErrorMessage = "{0} can only contain digits, + and -.")]
+        [RegularExpression(ValidationPatterns.NationalId, ErrorMessage = "{0} can only contain letters, digits, + and -.")]
         [Display(Name = "National ID")]
         public string? NationalId { get; set; }
 
