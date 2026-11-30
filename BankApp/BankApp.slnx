@@ -2,6 +2,7 @@
   <Folder Name="/Solution Items/">
     <File Path="../.gitignore" />
     <File Path="../README.md" />
+    <File Path="../docs/Specifications.pdf" />
   </Folder>
   <Project Path="BankApp.Data/BankApp.Data.csproj" />
   <Project Path="BankApp.Services/BankApp.Services.csproj" />
